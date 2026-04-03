@@ -1,0 +1,159 @@
+/* GLASSMORPHISM & UTILS */
+.glass-panel {
+    background: rgba(18, 22, 28, 0.82);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+}
+
+body {
+    background: radial-gradient(circle at 20% 20%, #1a2533 0%, #0f151f 40%, #05080f 100%);
+    color: #e8ebf1;
+}
+
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+.font-z { font-family: 'Inter', sans-serif; font-weight: 600; }
+
+/* INPUTS */
+.z-input {
+    background: rgba(40, 46, 58, 0.86);
+    border: 1px solid rgba(160, 179, 203, 0.2);
+    border-radius: 12px;
+    padding: 14px 18px;
+    color: #f6f8fb;
+    font-weight: 500;
+    outline: none;
+    transition: all 0.25s ease;
+}
+.z-input:focus {
+    border-color: rgba(84, 154, 255, 0.9);
+    background: rgba(54, 65, 82, 0.95);
+    box-shadow: 0 0 16px rgba(84, 154, 255, 0.25);
+}
+
+/* CHAT BUBBLES */
+.bubble-sent {
+    background: linear-gradient(145deg, rgba(81, 150, 250, 0.16), rgba(40, 68, 110, 0.22));
+    border: 1px solid rgba(81, 150, 250, 0.35);
+    color: #eaf4ff;
+    border-radius: 18px 18px 6px 18px;
+    box-shadow: 0 8px 20px rgba(13, 43, 78, 0.28);
+    padding: 12px 15px;
+    max-width: 78%;
+}
+
+.bubble-received {
+    background: linear-gradient(145deg, rgba(142, 152, 173, 0.2), rgba(41, 52, 71, 0.24));
+    border: 1px solid rgba(180, 190, 215, 0.28);
+    color: #f2f5f9;
+    border-radius: 18px 18px 18px 6px;
+    box-shadow: 0 8px 20px rgba(11, 20, 37, 0.28);
+    padding: 12px 15px;
+    max-width: 78%;
+}
+
+/* MESSAGE ANIMATION */
+.msg-enter {
+    animation: slideUp 0.3s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+@keyframes slideUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* HIGHLIGHT WORDS */
+.highlight-word {
+    background: rgba(255, 0, 0, 0.2);
+    color: #ff4444;
+    padding: 0 4px;
+    border-radius: 4px;
+    font-weight: bold;
+    border: 1px solid rgba(255,0,0,0.5);
+}
+
+/* SCROLLBAR STYLING */
+::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+::-webkit-scrollbar-thumb {
+    background: rgba(0, 255, 255, 0.2);
+    border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: rgba(0, 255, 255, 0.4);
+}
+
+/* BUTTON IMPROVEMENTS */
+button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+button:hover:not(:disabled) {
+    transform: translateY(-1px);
+}
+
+/* INPUT IMPROVEMENTS */
+input[type="text"],
+input[type="password"],
+textarea {
+    font-size: 16px; /* Prevents zoom on focus on mobile */
+}
+
+textarea:focus {
+    border-color: #00FFFF;
+    background: rgba(0, 255, 255, 0.02);
+    box-shadow: 0 0 20px rgba(0, 255, 255, 0.15);
+}
+
+/* LOADING ANIMATION */
+@keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.5; }
+}
+
+.animate-pulse-slow {
+    animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+/* FADE IN ANIMATION */
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.animate-fade-in {
+    animation: fadeIn 0.3s ease-in;
+}
+
+/* EMPTY STATE STYLING */
+.empty-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+    color: #a1a1a1;
+    text-align: center;
+}
+
+.empty-state-icon {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+    opacity: 0.5;
+}
+
+/* BACKDROP BLUR FIX */
+@supports not (backdrop-filter: blur(20px)) {
+    .glass-panel {
+        background: rgba(10, 10, 10, 0.95);
+    }
+}
